@@ -106,7 +106,11 @@ public static class MvvmCodeGenerator
         }
 
         reader.CommitPendingComments();
+#if UE_5_9_OR_LATER
+        topScope.AddFormattedCommentsAsTooltipMetaData();
+#else
         topScope.AddFormattedCommentsAsTooltipMetaData(property);
+#endif
         reader.ClearComments();
 
         return UhtParseResult.Handled;

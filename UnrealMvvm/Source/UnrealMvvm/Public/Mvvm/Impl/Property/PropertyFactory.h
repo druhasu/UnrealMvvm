@@ -111,10 +111,12 @@ namespace UnrealMvvm_Impl
         DECLARE_SIMPLE_PROPERTY(uint64, FUInt64Property, UInt64);
 
         DECLARE_WRAPPER_PROPERTY(TScriptInterface<TValue>, FInterfaceProperty, Interface, true, StaticClassWrapper<typename TValue::UClassType>);
-        DECLARE_WRAPPER_PROPERTY(TLazyObjectPtr<TValue>, FLazyObjectProperty, LazyObject, false, StaticClassWrapper<TValue>);
         DECLARE_WRAPPER_PROPERTY(TSoftClassPtr<TValue>, FSoftClassProperty, SoftClass, false, StaticClassWrapper<TValue>);
         DECLARE_WRAPPER_PROPERTY(TSoftObjectPtr<TValue>, FSoftObjectProperty, SoftObject, false, StaticClassWrapper<TValue>);
         DECLARE_WRAPPER_PROPERTY(TWeakObjectPtr<TValue>, FWeakObjectProperty, WeakObject, false, StaticClassWrapper<TValue>);
+        PRAGMA_DISABLE_DEPRECATION_WARNINGS
+        DECLARE_WRAPPER_PROPERTY(TLazyObjectPtr<TValue>, FLazyObjectProperty, LazyObject, false, StaticClassWrapper<TValue>);
+        PRAGMA_ENABLE_DEPRECATION_WARNINGS
 
         /* bool property. It does not fit into DECLARE_SIMPLE_PROPERTY */
         template <>
